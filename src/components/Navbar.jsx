@@ -6,13 +6,6 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navRef = useRef()
 
-  useEffect(() => {
-    gsap.from(navRef.current, { y: -80, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.5 })
-
-    const onScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   const links = ['About', 'Characters', 'Showcase', 'Contact']
 

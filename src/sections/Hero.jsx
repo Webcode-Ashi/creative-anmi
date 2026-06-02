@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import anmiiBackground from '../../public/background-l.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -89,27 +90,30 @@ export default function Hero() {
     <section ref={containerRef} id="hero" className="relative" style={{ height: '500vh' }}>
       {/* Sticky canvas viewport */}
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Aurora gradient bg */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-900/20 via-black to-amber-900/10" />
-          <div
-            className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-20 blur-[120px]"
-            style={{ background: 'radial-gradient(circle, #c9a84c 0%, transparent 70%)' }}
-          />
-        </div>
+        {/* Anmii background image */}
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${anmiiBackground})`,
+            backgroundAttachment: 'fixed',
+          }}
+        />
+
+        {/* Additional aurora overlay for depth */}
+        <div className="absolute inset-0 z-5 bg-gradient-to-br from-violet-900/10 via-black/20 to-amber-900/5" />
 
         {/* Character canvas */}
         <canvas ref={canvasRef} className="absolute inset-0 z-10 w-full h-full" />
 
-        {/* Overlay gradient for text */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/80 via-black/20 to-transparent" />
+        {/* Overlay gradient for text readability */}
+        <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
 
         {/* Hero content */}
         <div className="absolute inset-0 z-30 flex flex-col justify-center px-12 md:px-24">
           
 
           <div ref={textRef} className="overflow-hidden">
-            <h1 className="text-6xl md:text-8xl xl:text-9xl font-black leading-none tracking-tighter mb-2">
+            <h1 className="text-6xl md:text-8xl xl:text-9xl mx-10 font-black leading-none tracking-tighter mb-2">
               <span className="block">CYBER</span>
               <span className="block gold-text">FICTION</span>
               <span className="block text-white/20 text-4xl md:text-5xl font-light tracking-widest mt-4">
@@ -118,9 +122,7 @@ export default function Hero() {
             </h1>
           </div>
 
-          <p className="text-white/50 text-sm tracking-widest max-w-sm mt-8  leading-relaxed">
-            A decentralized community creating new values and profits through play in the virtual world.
-          </p>
+         
 
          
         </div>

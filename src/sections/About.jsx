@@ -43,18 +43,18 @@ export default function About() {
   
 
   return (
-    <section id="about" ref={sectionRef} className="min-h-screen py-32 px-8 md:px-16 relative overflow-hidden">
+    <section id="about" ref={sectionRef} className="min-h-screen py-32 px-8 md:px-16 relative overflow-hidden" style={{marginLeft:"200px"}}>
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-5 blur-3xl" style={{ background: 'var(--gold)' }} />
 
-      <div className="max-w-7xl  grid md:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl  grid md:grid-cols-2 gap-16 flex justify-center  items-center">
         {/* Image side */}
         <div className="relative" ref={imageRef}>
-          <div className="relative rounded-2xl ml-10 overflow-hidden aspect-[3/4]">
+          <div className="relative rounded-2xl  overflow-hidden aspect-[3/4]">
             <img
-              src="/background-l.png"
+              src="/anmii.png"
               alt="Cyberfiction World"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               loading="lazy"
             />
            

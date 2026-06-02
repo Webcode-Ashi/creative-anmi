@@ -85,11 +85,16 @@ export default function Footer() {
       </div>
 
       {/* Main grid */}
-      <div style={{
-        position: 'relative', zIndex: 1,
-        display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr',
-        gap: 48, marginBottom: 56,
-      }}>
+     <div
+  style={{
+    position: 'relative',
+    zIndex: 1,
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+    gap: 48,
+    marginBottom: 56,
+  }}
+>
         {/* Brand col */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
@@ -166,7 +171,7 @@ export default function Footer() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
           <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.18)', fontWeight: 300 }}>
-            © 2024{' '}
+            © 2026{' '}
             <span style={{
               background: 'linear-gradient(135deg,#c9a84c,#e8c97e)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 700,

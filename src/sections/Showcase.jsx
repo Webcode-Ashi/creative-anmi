@@ -26,37 +26,66 @@ function TiltCard({ item, index }) {
     const rotateX = ((y - centerY) / centerY) * -10
     const rotateY = ((x - centerX) / centerX) * 10
 
-    gsap.to(cardRef.current, {
-      rotateX,
-      rotateY,
-      duration: 0.3,
-      ease: 'power2.out',
-      transformPerspective: 1000,
-    })
+   gsap.to(cardRef.current, {
+  rotationX: rotateX,
+  rotationY: rotateY,
+  duration: 0.4,
+  overwrite: true,
+  ease: 'power3.out',
+})
   }
-
   const handleMouseLeave = () => {
-    setHovered(false)
-    gsap.to(cardRef.current, { rotateX: 0, rotateY: 0, duration: 0.5, ease: 'power2.out' })
-  }
+  setHovered(false)
+
+  gsap.to(cardRef.current, {
+    rotationX: 0,
+    rotationY: 0,
+    duration: 0.8,
+    ease: 'expo.out',
+  })
+}
+useEffect(() => {
+  gsap.to(cardRef.current, {
+    y: -12,
+    duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+    delay: index * 0.2,
+  })
+}, [])
 
   return (
     <div
-      ref={cardRef}
-      className="tilt-card  relative rounded-2xl  overflow-hidden cursor-none group"
-      style={{ transformStyle: 'preserve-3d' }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={handleMouseLeave}
-      data-hover
-    >
+  ref={cardRef}
+  className="tilt-card relative mt-10 rounded-3xl overflow-hidden group border border-white/10 bg-white/[0.02] backdrop-blur-sm"
+  style={{
+    transformStyle: 'preserve-3d',
+    perspective: '1200px',
+  }}
+  onMouseMove={handleMouseMove}
+  onMouseEnter={() => setHovered(true)}
+  onMouseLeave={handleMouseLeave}
+>
       <div className="aspect-[6/5] relative overflow-hidden">
-        <img
-          src={item.img}
-          alt={item.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-          loading="lazy"
-        />
+       <img
+  src={item.img}
+  alt={item.title}
+  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+  loading="lazy"
+  draggable="false"
+  style={{
+    backfaceVisibility: 'hidden',
+    transform: 'translateZ(0)',
+  }}
+/>
+<div
+  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500"
+  style={{
+    background:
+      'linear-gradient(180deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.25) 100%)',
+  }}
+/>
 
         {/* Glow overlay */}
         <div
@@ -71,13 +100,29 @@ function TiltCard({ item, index }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
         {/* Content */}
-        <div className="absolute bottom-0 left-0 right-0 p-6" style={{ transform: 'translateZ(20px)' }}>
-          <span className="text-xs text-amber-400 tracking-widest uppercase">{item.category}</span>
-          <h3 className="text-xl font-black mt-1 mb-2">{item.title}</h3>
-          <p className="text-white/60 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-y-2 group-hover:translate-y-0">
-            {item.desc}
-          </p>
-        </div>
+        <div
+  className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center z-20"
+  style={{ transform: 'translateX(-50%) translateZ(40px)' }}
+>
+  <span className="text-xs text-amber-400 tracking-[0.3em] uppercase block mb-2">
+    {item.category}
+  </span>
+
+  <h3 className="text-2xl font-black text-white drop-shadow-lg">
+    {item.title}
+  </h3>
+
+  <p
+    className="
+      text-white/70 text-sm mt-2 max-w-xs mx-auto
+      opacity-0 group-hover:opacity-100
+      transition-all duration-500
+      translate-y-3 group-hover:translate-y-0
+    "
+  >
+    {item.desc}
+  </p>
+</div>
 
        
        
@@ -93,6 +138,18 @@ export default function Showcase() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.from('.tilt-card', {
+  opacity: 0,
+  y: 100,
+  scale: 0.9,
+  duration: 1.2,
+  stagger: 0.15,
+  ease: 'power4.out',
+  scrollTrigger: {
+    trigger: gridRef.current,
+    start: 'top 75%',
+  },
+})
       gsap.from(headingRef.current.children, {
         opacity: 0, y: 50, stagger: 0.1, duration: 1, ease: 'power3.out',
         scrollTrigger: { trigger: headingRef.current, start: 'top 80%' }
@@ -123,7 +180,10 @@ export default function Showcase() {
           </p>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+  ref={gridRef}
+  className="grid grid-cols-1 mt-10 md:grid-cols-2 lg:grid-cols-3 gap-8"
+>
           {showcaseItems.map((item, i) => (
             <TiltCard key={i} item={item} index={i} />
           ))}
