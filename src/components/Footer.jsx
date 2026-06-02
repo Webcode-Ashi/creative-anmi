@@ -7,16 +7,17 @@ export default function Footer() {
 
   return (
     <footer
-      style={{
-        background: '#060606',
-        color: '#fff',
-        fontFamily: "'Inter', sans-serif",
-        padding: '70px 48px 36px',
-        position: 'relative',
-        overflow: 'hidden',
-        borderTop: '1px solid transparent',
-      }}
-    >
+  className="footer-responsive"
+  style={{
+    background: '#060606',
+    color: '#fff',
+    fontFamily: "'Inter', sans-serif",
+    padding: '70px 48px 36px',
+    position: 'relative',
+    overflow: 'hidden',
+    borderTop: '1px solid transparent',
+  }}
+>
       {/* Top gold border */}
       <div style={{
         position: 'absolute', top: 0, left: 48, right: 48, height: '1px',
@@ -44,6 +45,12 @@ export default function Footer() {
         padding: '28px 32px', display: 'flex', alignItems: 'center',
         justifyContent: 'space-between', gap: 24,
         background: 'rgba(201,168,76,0.02)',
+        display: 'flex',
+alignItems: 'center',
+justifyContent: 'space-between',
+gap: 24,
+flexWrap: 'wrap',
+rowGap: 20,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{
@@ -85,12 +92,13 @@ export default function Footer() {
       </div>
 
       {/* Main grid */}
-     <div
+    <div
+  className="footer-grid"
   style={{
     position: 'relative',
     zIndex: 1,
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
     gap: 48,
     marginBottom: 56,
   }}
@@ -164,11 +172,20 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div style={{
-        position: 'relative', zIndex: 1,
-        paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.05)',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap',
-      }}>
+     <div
+  className="footer-bottom"
+  style={{
+    position: 'relative',
+    zIndex: 1,
+    paddingTop: 24,
+    borderTop: '1px solid rgba(255,255,255,0.05)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 16,
+    flexWrap: 'wrap',
+  }}
+>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
           <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.18)', fontWeight: 300 }}>
             © 2026{' '}
@@ -201,7 +218,61 @@ export default function Footer() {
         </div>
       </div>
 
-      <style>{`@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}`}</style>
+     <style>{`
+@keyframes pulse-dot{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+
+@media (max-width: 992px){
+
+  .footer-grid{
+    grid-template-columns: repeat(2,1fr) !important;
+    gap: 32px !important;
+  }
+
+}
+
+@media (max-width: 768px){
+
+  .footer-responsive{
+    padding: 50px 20px 24px !important;
+  }
+
+  .footer-grid{
+    grid-template-columns: 1fr !important;
+    text-align:center;
+    gap:28px !important;
+  }
+
+  .footer-bottom{
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    text-align:center;
+    gap:20px !important;
+  }
+
+  .footer-bottom > div{
+    justify-content:center !important;
+  }
+}
+
+@media (max-width: 480px){
+
+  .footer-responsive{
+    padding:40px 15px 20px !important;
+  }
+
+  .footer-grid{
+    gap:24px !important;
+  }
+
+  button{
+    width:100%;
+  }
+}
+`}</style>
     </footer>
   )
 }

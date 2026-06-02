@@ -39,12 +39,7 @@ export default function Navbar() {
         ))}
       </ul>
 
-      <button
-        data-hover
-        className="magnetic-btn border border-white/10 text-white text-xs"
-      >
-        Enter World
-      </button>
+      
     </nav>
   )
 }

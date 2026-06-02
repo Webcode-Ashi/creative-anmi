@@ -43,7 +43,7 @@ export default function About() {
   
 
   return (
-    <section id="about" ref={sectionRef} className="min-h-screen py-32 px-8 md:px-16 relative overflow-hidden" style={{marginLeft:"200px"}}>
+    <section id="about" ref={sectionRef} className="min-h-screen py-32 px-8 md:px-16 relative overflow-hidden" style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       {/* Background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-5 blur-3xl" style={{ background: 'var(--gold)' }} />
 
