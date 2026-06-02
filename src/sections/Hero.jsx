@@ -106,9 +106,7 @@ export default function Hero() {
 
         {/* Hero content */}
         <div className="absolute inset-0 z-30 flex flex-col justify-center px-12 md:px-24">
-          <div ref={tagRef}>
-            <span className="section-tag">Metaverse Experience</span>
-          </div>
+          
 
           <div ref={textRef} className="overflow-hidden">
             <h1 className="text-6xl md:text-8xl xl:text-9xl font-black leading-none tracking-tighter mb-2">
@@ -120,18 +118,11 @@ export default function Hero() {
             </h1>
           </div>
 
-          <p className="text-white/50 text-sm tracking-widest max-w-sm mt-8 leading-relaxed">
+          <p className="text-white/50 text-sm tracking-widest max-w-sm mt-8  leading-relaxed">
             A decentralized community creating new values and profits through play in the virtual world.
           </p>
 
-          <div ref={ctaRef} className="flex gap-4 mt-10">
-            <button className="magnetic-btn gold-gradient text-black font-black text-xs" data-hover>
-              Enter Metaverse
-            </button>
-            <button className="magnetic-btn border border-white/20 text-white text-xs" data-hover>
-              Explore More
-            </button>
-          </div>
+         
         </div>
 
         {/* Scroll indicator */}
